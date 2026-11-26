@@ -26,6 +26,8 @@ pub enum ApiError {
         resource: Option<String>,
         required_permission: Option<String>,
     },
+    #[error("FailedDependencyError: {{message}}")]
+    FailedDependencyError { message: String },
     #[error("ConflictError: Conflict - {{message}}")]
     ConflictError {
         message: String,
@@ -157,6 +159,23 @@ impl ApiError {
                     message: body.unwrap_or("Unknown error").to_string(),
                     resource: None,
                     required_permission: None,
+                };
+            }
+            424 => {
+                // Parse error body for FailedDependencyError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::FailedDependencyError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                        };
+                    }
+                }
+                return Self::FailedDependencyError {
+                    message: body.unwrap_or("Unknown error").to_string(),
                 };
             }
             409 => {

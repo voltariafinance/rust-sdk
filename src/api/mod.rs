@@ -12,8 +12,9 @@ pub mod resources;
 pub mod types;
 
 pub use resources::{
-    AccountsClient, ApiClient, ClientsClient, CollectionsClient, DocumentsClient, DrawdownsClient,
-    InstallmentsClient, InvestorsClient, LoansClient, PartnersClient, RecoveriesClient,
-    RepaymentsClient, SandboxClient, TasksClient, WebhooksClient,
+    AccountsClient, ApiClient, BankConnectionsClient, ClientsClient, CollectionsClient,
+    DocumentsClient, DrawdownsClient, InstallmentsClient, InvestorsClient, LoansClient,
+    OnboardingLinksClient, PartnersClient, RecoveriesClient, RepaymentsClient, SandboxClient,
+    TasksClient, WebhooksClient,
 };
 pub use types::*;

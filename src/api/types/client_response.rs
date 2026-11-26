@@ -34,6 +34,12 @@ pub struct ClientResponse {
     /// Additional data associated with the client
     #[serde(skip_serializing_if = "Option::is_none")]
     pub data: Option<HashMap<String, serde_json::Value>>,
+    /// Whether this client's partner has a configured client portal
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub has_client_portal: Option<bool>,
+    /// Total number of onboarding links created for this client
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub onboarding_links_count: Option<i64>,
 }
 
 impl ClientResponse {
@@ -56,6 +62,8 @@ pub struct ClientResponseBuilder {
     status: Option<ClientStatusEnum>,
     limits: Option<Vec<ClientLimitResponse>>,
     data: Option<HashMap<String, serde_json::Value>>,
+    has_client_portal: Option<bool>,
+    onboarding_links_count: Option<i64>,
 }
 
 impl ClientResponseBuilder {
@@ -114,6 +122,16 @@ impl ClientResponseBuilder {
         self
     }
 
+    pub fn has_client_portal(mut self, value: bool) -> Self {
+        self.has_client_portal = Some(value);
+        self
+    }
+
+    pub fn onboarding_links_count(mut self, value: i64) -> Self {
+        self.onboarding_links_count = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`ClientResponse`].
     /// This method will fail if any of the following fields are not set:
     /// - [`id`](ClientResponseBuilder::id)
@@ -146,6 +164,8 @@ impl ClientResponseBuilder {
                 .ok_or_else(|| BuildError::missing_field("status"))?,
             limits: self.limits,
             data: self.data,
+            has_client_portal: self.has_client_portal,
+            onboarding_links_count: self.onboarding_links_count,
         })
     }
 }
